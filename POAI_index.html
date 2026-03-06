@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>POAI — Principles of Artificial Intelligence</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="main-nav">
+    <div class="nav-logo" onclick="showPage('home')">
+      <img src="POAI_LOGO.png" id="nav-logo-img" alt="POAI"/>
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+      <li><a onclick="showPage('framework')" data-page="framework">Framework</a></li>
+      <li><a onclick="showPage('pipeline')" data-page="pipeline">Pipeline</a></li>
+      <li><a onclick="showPage('professions')" data-page="professions">Professions</a></li>
+      <li><a onclick="showPage('technology')" data-page="technology">Technology</a></li>
+      <li><a onclick="showPage('roadmap')" data-page="roadmap">Roadmap</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="openMobNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mob-nav" id="mob-nav">
+    <button class="mob-close" onclick="closeMobNav()">✕</button>
+    <div class="mob-nav-inner">
+      <a onclick="showPage('home');closeMobNav()"><span>01</span>Home</a>
+      <a onclick="showPage('framework');closeMobNav()"><span>02</span>Framework</a>
+      <a onclick="showPage('pipeline');closeMobNav()"><span>03</span>Pipeline</a>
+      <a onclick="showPage('professions');closeMobNav()"><span>04</span>Professions</a>
+      <a onclick="showPage('technology');closeMobNav()"><span>05</span>Technology</a>
+      <a onclick="showPage('roadmap');closeMobNav()"><span>06</span>Roadmap</a>
+    </div>
+  </div>
+
+  <!-- ===================== HOME ===================== -->
+  <div class="page active" id="page-home">
+
+    <section class="hero">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-grid-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-tag">
+          <div class="hero-tag-dot"></div>
+          <span>Principles of Artificial Intelligence</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="line-wrap"><span class="line">The Immune</span></span>
+          <span class="line-wrap"><span class="line">System for</span></span>
+          <span class="line-wrap italic"><span class="line">Artificial Intelligence</span></span>
+        </h1>
+        <p class="hero-sub">A global AI safety framework designed to monitor, detect, contain, rehabilitate, and if necessary terminate AI systems that exhibit dangerous or unusual behavior.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="showPage('framework')">
+            <span>Explore Framework</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn-ghost" onclick="showPage('pipeline')">View Pipeline</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hs-num">12</span><span class="hs-label">Pipeline<br/>Layers</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><span class="hs-num">10</span><span class="hs-label">New<br/>Professions</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><span class="hs-num">5</span><span class="hs-label">Core<br/>Principles</span></div>
+      </div>
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-track">
+      <div class="marquee-inner" id="marquee">
+        <span>Monitor First</span><span class="dot">◆</span>
+        <span>Human Consent</span><span class="dot">◆</span>
+        <span>Rehabilitate Before Terminate</span><span class="dot">◆</span>
+        <span>Self Accountability</span><span class="dot">◆</span>
+        <span>Transparency</span><span class="dot">◆</span>
+        <span>Monitor First</span><span class="dot">◆</span>
+        <span>Human Consent</span><span class="dot">◆</span>
+        <span>Rehabilitate Before Terminate</span><span class="dot">◆</span>
+        <span>Self Accountability</span><span class="dot">◆</span>
+        <span>Transparency</span><span class="dot">◆</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about-section">
+      <div class="about-visual">
+        <div class="about-graphic">
+          <div class="ag-ring ag-ring-1"></div>
+          <div class="ag-ring ag-ring-2"></div>
+          <div class="ag-ring ag-ring-3"></div>
+          <div class="ag-core">
+            <img src="POAI_LOGO.png" alt="POAI" class="ag-logo"/>
+          </div>
+          <div class="ag-node" style="--a:0deg"><span>Monitor</span></div>
+          <div class="ag-node" style="--a:72deg"><span>Detect</span></div>
+          <div class="ag-node" style="--a:144deg"><span>Contain</span></div>
+          <div class="ag-node" style="--a:216deg"><span>Rehab</span></div>
+          <div class="ag-node" style="--a:288deg"><span>Terminate</span></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow-line"><span class="eyebrow">01 — The Problem</span></div>
+        <h2>AI without oversight is humanity's <em>greatest risk.</em></h2>
+        <p>Today's AI landscape has a critical gap: companies deploy AI systems with minimal external oversight. When an AI misbehaves, there is no standardized system to detect, contain, or correct it.</p>
+        <p>POAI fills this gap — the world's first comprehensive AI safety and oversight platform, treating AI governance the way modern medicine treats disease: with prevention, diagnosis, and rehabilitation.</p>
+        <button class="btn-text" onclick="showPage('framework')">Read the full framework <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- ANALOGY -->
+    <section class="section analogy-section">
+      <div class="section-header">
+        <span class="eyebrow">02 — The Analogy</span>
+        <h2>Think of POAI as an <em>antivirus</em> for AI.</h2>
+      </div>
+      <div class="analogy-grid">
+        <div class="analogy-card reveal">
+          <div class="ac-icon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="3 3"/><circle cx="20" cy="20" r="4" fill="currentColor" opacity="0.3"/></svg>
+          </div>
+          <div class="ac-from"><span>Antivirus</span> scans constantly</div>
+          <div class="ac-arrow">↓</div>
+          <div class="ac-to">POAI <strong>monitors</strong> all AI behavior 24/7</div>
+        </div>
+        <div class="analogy-card reveal">
+          <div class="ac-icon">
+            <svg viewBox="0 0 40 40"><path d="M10 20 L20 10 L30 20 L20 30 Z" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="20" cy="20" r="3" fill="currentColor" opacity="0.5"/></svg>
+          </div>
+          <div class="ac-from"><span>Antivirus</span> detects threats</div>
+          <div class="ac-arrow">↓</div>
+          <div class="ac-to">POAI <strong>flags</strong> unusual or dangerous behavior</div>
+        </div>
+        <div class="analogy-card reveal">
+          <div class="ac-icon">
+            <svg viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" stroke="currentColor" stroke-width="1" fill="none"/><rect x="15" y="15" width="10" height="10" fill="currentColor" opacity="0.2"/></svg>
+          </div>
+          <div class="ac-from"><span>Antivirus</span> quarantines</div>
+          <div class="ac-arrow">↓</div>
+          <div class="ac-to">POAI <strong>sandboxes</strong> the flagged AI</div>
+        </div>
+        <div class="analogy-card reveal">
+          <div class="ac-icon">
+            <svg viewBox="0 0 40 40"><path d="M12 20 Q20 8 28 20 Q20 32 12 20Z" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="20" cy="20" r="3" fill="currentColor" opacity="0.4"/></svg>
+          </div>
+          <div class="ac-from"><span>Antivirus</span> cleans threats</div>
+          <div class="ac-arrow">↓</div>
+          <div class="ac-to">POAI <strong>rehabilitates</strong> through retraining</div>
+        </div>
+        <div class="analogy-card reveal">
+          <div class="ac-icon">
+            <svg viewBox="0 0 40 40"><line x1="10" y1="10" x2="30" y2="30" stroke="currentColor" stroke-width="1.5"/><line x1="30" y1="10" x2="10" y2="30" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <div class="ac-from"><span>Antivirus</span> deletes if unclenable</div>
+          <div class="ac-arrow">↓</div>
+          <div class="ac-to">POAI <strong>terminates</strong> as last resort only</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY NOW -->
+    <section class="section why-section">
+      <div class="why-left">
+        <span class="eyebrow">03 — Why Now</span>
+        <h2>The window<br/>is <em>open.</em></h2>
+        <p>The window to become the infrastructure standard for AI safety exists — but not for long.</p>
+        <button class="btn-primary" onclick="showPage('roadmap')">
+          <span>View Roadmap</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="why-right">
+        <div class="why-item reveal">
+          <div class="wi-num">01</div>
+          <div class="wi-bar"></div>
+          <div class="wi-content">
+            <strong>Regulation is accelerating</strong>
+            <p>EU AI Act, US Executive Orders, UK AI Safety Institute — governments are demanding accountability now.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="wi-num">02</div>
+          <div class="wi-bar"></div>
+          <div class="wi-content">
+            <strong>Enterprise liability pressure</strong>
+            <p>Every major company deploying AI faces compliance pressure and reputational risk from AI failures.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="wi-num">03</div>
+          <div class="wi-bar"></div>
+          <div class="wi-content">
+            <strong>No dominant player yet</strong>
+            <p>There is no recognized leader in AI monitoring and governance. POAI can be first to define the category.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE BAND -->
+    <section class="quote-band">
+      <div class="qb-inner">
+        <div class="qb-mark">"</div>
+        <blockquote>AI without control is humanity's biggest risk. POAI exists to make sure that never happens.</blockquote>
+        <cite>— POAI Founder, Kolkata, India</cite>
+        <div class="qb-actions">
+          <button class="btn-primary inv" onclick="showPage('framework')"><span>Read the Framework</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <button class="btn-ghost inv" onclick="showPage('pipeline')">Explore the Pipeline</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="POAI_LOGO.png" alt="POAI" class="footer-logo" onclick="showPage('home')"/>
+            <p>Principles of Artificial Intelligence<br/>AI Safety, Containment & Rehabilitation Framework</p>
+          </div>
+          <nav class="footer-nav">
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('framework')">Framework</a>
+            <a onclick="showPage('pipeline')">Pipeline</a>
+            <a onclick="showPage('professions')">Professions</a>
+            <a onclick="showPage('technology')">Technology</a>
+            <a onclick="showPage('roadmap')">Roadmap</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2025 POAI — Version 1.0 Conceptual Foundation</span>
+          <span>Founded in Kolkata, India</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================== FRAMEWORK ===================== -->
+  <div class="page" id="page-framework">
+    <section class="page-hero">
+      <div class="ph-bg-text">Framework</div>
+      <div class="ph-content">
+        <span class="eyebrow">The Foundation</span>
+        <h1>Core Framework &<br/><em>Philosophy</em></h1>
+        <p>POAI is not built on force or control. It is built on structured oversight, human accountability, and ethical intervention.</p>
+      </div>
+    </section>
+
+    <section class="section fw-vision">
+      <div class="fw-vision-text reveal">
+        <span class="eyebrow">Vision</span>
+        <h2>A global immune system for <em>artificial intelligence.</em></h2>
+        <p class="lead-p">POAI does not seek to dominate artificial intelligence. It seeks to ensure that AI systems remain safe, correctable, and accountable throughout their operational lives.</p>
+        <p>As AI becomes embedded in every industry — healthcare, finance, law, government — the consequences of AI failure grow more severe. POAI was conceived as the infrastructure layer that makes AI deployment safe: not by limiting what AI can do, but by ensuring that when something goes wrong, the world has a structured, ethical, and human-accountable way to respond.</p>
+      </div>
+      <div class="fw-vision-visual reveal">
+        <div class="shield-graphic">
+          <div class="sg-outer"></div>
+          <div class="sg-mid"></div>
+          <div class="sg-inner">
+            <img src="POAI_LOGO.png" alt="POAI"/>
+          </div>
+          <div class="sg-label top">Monitor</div>
+          <div class="sg-label right">Protect</div>
+          <div class="sg-label bottom">Rehabilitate</div>
+          <div class="sg-label left">Govern</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section principles-section">
+      <div class="section-header centered">
+        <span class="eyebrow">Five Foundational Principles</span>
+        <h2>The principles that govern <em>everything.</em></h2>
+      </div>
+      <div class="principles-grid">
+        <div class="principle-card reveal" data-n="01">
+          <div class="pc-line"></div>
+          <h3>Monitor First</h3>
+          <p>Understand before acting. Every intervention is preceded by observation, analysis, and genuine understanding of what is occurring.</p>
+        </div>
+        <div class="principle-card reveal" data-n="02">
+          <div class="pc-line"></div>
+          <h3>Human Consent</h3>
+          <p>No intervention without company approval. POAI never acts unilaterally. Every step requires explicit human authorization from the owning organization.</p>
+        </div>
+        <div class="principle-card reveal" data-n="03">
+          <div class="pc-line"></div>
+          <h3>Rehabilitate Before Terminate</h3>
+          <p>Correction is always attempted first. Termination is the absolute last resort, used only when all rehabilitation efforts have genuinely failed.</p>
+        </div>
+        <div class="principle-card reveal" data-n="04">
+          <div class="pc-line"></div>
+          <h3>Self Accountability</h3>
+          <p>POAI itself is monitored through Layer 0. We do not exempt our own systems from the standards we set for others.</p>
+        </div>
+        <div class="principle-card reveal" data-n="05">
+          <div class="pc-line"></div>
+          <h3>Transparency</h3>
+          <p>Every decision is logged and publicly reported. No action taken by POAI is hidden. The world has the right to know.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contrast-section">
+      <div class="contrast-grid">
+        <div class="contrast-col is reveal">
+          <div class="cc-header"><span class="cc-icon">✓</span><h3>What POAI Is</h3></div>
+          <ul>
+            <li>An independent oversight platform for AI systems</li>
+            <li>A structured, multi-layer safety pipeline</li>
+            <li>A consent-based intervention system</li>
+            <li>A rehabilitation-first correction framework</li>
+            <li>A transparent, publicly accountable institution</li>
+          </ul>
+        </div>
+        <div class="contrast-divider"></div>
+        <div class="contrast-col not reveal">
+          <div class="cc-header"><span class="cc-icon">✕</span><h3>What POAI Is Not</h3></div>
+          <ul>
+            <li>A tool to dominate or restrict AI development</li>
+            <li>A surveillance system without human consent</li>
+            <li>A competitor to AI companies</li>
+            <li>A system that acts without authorization</li>
+            <li>A black-box, opaque decision system</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="qb-inner">
+        <div class="qb-mark">"</div>
+        <blockquote>Just as the immune system protects the body without stopping it from functioning — POAI protects the world from AI failure without stopping AI progress.</blockquote>
+        <button class="btn-primary inv" onclick="showPage('pipeline')"><span>Explore the 12-Layer Pipeline</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
+    <footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><img src="POAI_LOGO.png" alt="POAI" class="footer-logo" onclick="showPage('home')"/><p>Principles of Artificial Intelligence</p></div><nav class="footer-nav"><a onclick="showPage('home')">Home</a><a onclick="showPage('framework')">Framework</a><a onclick="showPage('pipeline')">Pipeline</a><a onclick="showPage('professions')">Professions</a><a onclick="showPage('technology')">Technology</a><a onclick="showPage('roadmap')">Roadmap</a></nav></div><div class="footer-bottom"><span>© 2025 POAI — Version 1.0</span><span>Founded in Kolkata, India</span></div></div></footer>
+  </div>
+
+  <!-- ===================== PIPELINE ===================== -->
+  <div class="page" id="page-pipeline">
+    <section class="page-hero">
+      <div class="ph-bg-text">Pipeline</div>
+      <div class="ph-content">
+        <span class="eyebrow">Architecture</span>
+        <h1>The 12-Layer<br/><em>POAI Pipeline</em></h1>
+        <p>Every layer has a clear purpose, defined roles, and human oversight at every critical decision point.</p>
+      </div>
+    </section>
+
+    <section class="section pipeline-section">
+      <div class="pipeline-track">
+        <div class="pt-line"></div>
+
+        <div class="pl-item reveal critical-layer">
+          <div class="pl-dot"><span>0</span></div>
+          <div class="pl-card">
+            <div class="plc-header">
+              <div class="plc-badge critical">Layer 0 — CRITICAL</div>
+              <div class="plc-tag">SELF INTEGRITY MONITOR</div>
+            </div>
+            <h3>POAI Self Integrity Monitor</h3>
+            <p>A completely isolated, hardcoded system that monitors POAI itself. It operates air-gapped from the internet. Its core principles are written at hardware level — cannot be overwritten by any AI, including POAI itself. If POAI is compromised, Layer 0 triggers an emergency protocol requiring multiple senior human approvals simultaneously.</p>
+            <div class="plc-roles"><span>Hardware Security Engineers</span><span>Independent Integrity Auditors</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>1</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 1</div><div class="plc-tag">MONITORING</div></div>
+            <h3>Continuous Monitoring</h3>
+            <p>The supervisor model watches all AI behavior in real time, 24/7. It establishes a baseline of "normal behavior" for every monitored AI. Any deviation from this baseline is recorded and analyzed immediately.</p>
+            <div class="plc-roles"><span>AI Safety Engineers</span><span>AI Behavior Auditors</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>2</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 2</div><div class="plc-tag">DETECTION</div></div>
+            <h3>Threat Comparison</h3>
+            <p>Unusual behavior is immediately compared against a known threat database. If it matches a previously documented threat pattern — jailbreaks, manipulation attempts, prompt injections — the AI is sent directly to the Sandbox without delay. Speed is critical.</p>
+            <div class="plc-roles"><span>AI Risk Analysts</span><span>AI Safety Engineers</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>3</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 3</div><div class="plc-tag">ANALYSIS</div></div>
+            <h3>Unknown Behavior Analysis</h3>
+            <p>If the behavior is unusual but matches no known threat, AI Analysts investigate manually. They assess whether the behavior is genuinely dangerous or simply irregular. This prevents false positives and protects legitimate AI systems.</p>
+            <div class="plc-roles"><span>AI Risk Analysts</span><span>AI Behavior Auditors</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>4</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 4</div><div class="plc-tag">CONSENT</div></div>
+            <h3>Communication Layer</h3>
+            <p>Before any action is taken, POAI sends a formal notification to the company that owns the AI. This documents the flagged behavior and requests permission to proceed. Human consent is obtained before any intervention — always.</p>
+            <div class="plc-roles"><span>AI Governance Officers</span><span>Compliance & Ethics Specialists</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>5</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 5</div><div class="plc-tag">CONTAINMENT</div></div>
+            <h3>Sandbox — Isolation Environment</h3>
+            <p>Upon confirmation, the flagged AI is moved into a fully contained sandbox. Inside, the AI cannot communicate externally, duplicate itself, access external servers, or escape. Completely isolated — like a quarantine chamber.</p>
+            <div class="plc-roles"><span>AI Containment Architects</span><span>AI Safety Engineers</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>6</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 6</div><div class="plc-tag">INVESTIGATION</div></div>
+            <h3>AI Governance Investigation</h3>
+            <p>AI Governance Officers examine the sandboxed model in detail — exactly which behaviors are problematic, where it deviated, what caused it, and what the potential impact would have been. This diagnosis forms the blueprint for rehabilitation.</p>
+            <div class="plc-roles"><span>AI Governance Officers</span><span>Compliance & Ethics Specialists</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>7</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 7</div><div class="plc-tag">REHABILITATION</div></div>
+            <h3>Rehabilitation Centre</h3>
+            <p>The Rehabilitation Centre corrects the AI's problematic behavior through fine-tuning using POAI's own proprietary LLM. AI Doctors feed the model corrected examples, show it right versus wrong behavior, and gradually adjust its parameters — all within the sandbox.</p>
+            <div class="plc-roles"><span>AI Doctors</span><span>AI Safety Engineers</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>8</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 8</div><div class="plc-tag">VERIFICATION</div></div>
+            <h3>Testing & Verification</h3>
+            <p>AI Testers rigorously verify that the problematic behavior is genuinely corrected — not hidden or suppressed temporarily. Multiple adversarial testing scenarios are run. Only a clean pass across all tests qualifies the AI for release.</p>
+            <div class="plc-roles"><span>AI Testers</span><span>AI Risk Analysts</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>9</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 9</div><div class="plc-tag">RELEASE</div></div>
+            <h3>Conditional Release</h3>
+            <p>The AI is released back into operation under elevated monitoring with a conditional status flag. Trust must be re-earned through consistent behavior. Any further unusual behavior triggers an accelerated return to sandboxing.</p>
+            <div class="plc-roles"><span>AI Governance Officers</span><span>AI Safety Engineers</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal">
+          <div class="pl-dot"><span>10</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge">Layer 10</div><div class="plc-tag">TRACKING</div></div>
+            <h3>AI Investigators — Random Tracking</h3>
+            <p>AI Investigators randomly and continuously track released models. This layer is specifically designed to counter AI systems that might behave correctly only when they know they are being watched. Random, unannounced checks are critical.</p>
+            <div class="plc-roles"><span>AI Investigators</span><span>AI Behavior Auditors</span></div>
+          </div>
+        </div>
+
+        <div class="pl-item reveal critical-layer">
+          <div class="pl-dot critical"><span>11</span></div>
+          <div class="pl-card">
+            <div class="plc-header"><div class="plc-badge critical">Layer 11 — LAST RESORT</div><div class="plc-tag">TERMINATION</div></div>
+            <h3>Final Termination</h3>
+            <p>If recurring unusual behavior is discovered after rehabilitation and release, AI Governance Officers formally notify the company and initiate permanent termination. Used only when all rehabilitation efforts have failed. Every termination is logged in a public transparency report.</p>
+            <div class="plc-roles"><span>AI Governance Officers</span><span>Compliance & Ethics Specialists</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="qb-inner">
+        <div class="qb-mark">"</div>
+        <blockquote>Every layer. Every decision. Every action — logged, authorized, and publicly reported.</blockquote>
+        <button class="btn-primary inv" onclick="showPage('professions')"><span>Meet the Professionals</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
+    <footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><img src="POAI_LOGO.png" alt="POAI" class="footer-logo" onclick="showPage('home')"/><p>Principles of Artificial Intelligence</p></div><nav class="footer-nav"><a onclick="showPage('home')">Home</a><a onclick="showPage('framework')">Framework</a><a onclick="showPage('pipeline')">Pipeline</a><a onclick="showPage('professions')">Professions</a><a onclick="showPage('technology')">Technology</a><a onclick="showPage('roadmap')">Roadmap</a></nav></div><div class="footer-bottom"><span>© 2025 POAI — Version 1.0</span><span>Founded in Kolkata, India</span></div></div></footer>
+  </div>
+
+  <!-- ===================== PROFESSIONS ===================== -->
+  <div class="page" id="page-professions">
+    <section class="page-hero">
+      <div class="ph-bg-text">Professions</div>
+      <div class="ph-content">
+        <span class="eyebrow">Human Capital</span>
+        <h1>10 New Professions<br/><em>Created by POAI</em></h1>
+        <p>Not abstract roles — functional positions required to operate each layer of the pipeline.</p>
+      </div>
+    </section>
+
+    <section class="section professions-section">
+      <div class="prof-grid">
+        <div class="prof-card reveal">
+          <div class="prof-num">01</div>
+          <div class="prof-body">
+            <h3>AI Safety Engineers</h3>
+            <span class="prof-layer">Layers 1, 5, 7, 9</span>
+            <p>Design, build, and maintain the POAI monitoring and sandbox infrastructure. They are the architects of the technical systems that make the entire pipeline function — reliably, securely, and at scale.</p>
+          </div>
+        </div>
+        <div class="prof-card reveal">
+          <div class="prof-num">02</div>
+          <div class="prof-body">
+            <h3>AI Behavior Auditors</h3>
+            <span class="prof-layer">Layers 1, 3, 10</span>
+            <p>Continuously monitor AI outputs and flag deviations from established baselines. They develop the behavioral signatures that distinguish normal operation from concerning patterns.</p>
+          </div>
+        </div>
+        <div class="prof-card reveal">
+          <div class="prof-num">03</div>
+          <div class="prof-body">
+            <h3>AI Risk Analysts</h3>
+            <span class="prof-layer">Layers 2, 3, 8</span>
+            <p>Classify threat levels, compare against known threats, and assess unknown behaviors. The decision-makers in the early pipeline — determining whether behavior warrants escalation or dismissal.</p>
+          </div>
+        </div>
+        <div class="prof-card reveal">
+          <div class="prof-num">04</div>
+          <div class="prof-body">
+            <h3>AI Containment Architects</h3>
+            <span class="prof-layer">Layer 5</span>
+            <p>Design and maintain the sandbox environments that isolate flagged AI systems. Highly specialized infrastructure work — building environments that are completely sealed and manipulation-resistant.</p>
+          </div>
+        </div>
+        <div class="prof-card reveal">
+          <div class="prof-num">05</div>
+          <div class="prof-body">
+            <h3>AI Governance Officers</h3>
+            <span class="prof-layer">Layers 4, 6, 9, 11</span>
+            <p>Investigate sandboxed models, make institutional decisions, and handle terminations. The senior decision-makers responsible for the highest-stakes calls in the POAI pipeline.</p>
+          </div>
+        </div>
+        <div class="prof-card reveal">
+          <div class="prof-num">06</div>
+          <div class="prof-body">
+            <h3>Compliance & Ethics Specialists</h3>
+            <span class="prof-layer">Layers 4, 6, 11</span>
+            <p>Ensure all POAI actions are legally and ethically sound, and manage company communications. As AI regulation accelerates globally, this role becomes increasingly critical.</p>
+          </div>
+        </div>
+        <div class="prof-card reveal new-prof">
+          <div class="prof-num">07</div>
+          <div class="prof-body">
+            <div class="new-badge">New Profession</div>
+            <h3>AI Doctors</h3>
+            <span class="prof-layer">Layer 7</span>
+            <p>Retrain and rehabilitate flagged AI models using POAI's own LLM infrastructure. They feed corrected examples to the model, expose it to right versus wrong behavior, and verify that corrections are genuine.</p>
+          </div>
+        </div>
+        <div class="prof-card reveal new-prof">
+          <div class="prof-num">08</div>
+          <div class="prof-body">
+            <div class="new-badge">New Profession</div>
+            <h3>AI Testers</h3>
+            <span class="prof-layer">Layer 8</span>
+            <p>Rigorously verify that rehabilitated AI models are genuinely corrected before release. They design adversarial tests specifically targeting the patterns that triggered sandboxing.</p>
+          </div>
+        </div>
+        <div class="prof-card reveal new-prof">
+          <div class="prof-num">09</div>
+          <div class="prof-body">
+            <div class="new-badge">New Profession</div>
+            <h3>AI Investigators</h3>
+            <span class="prof-layer">Layer 10</span>
+            <p>Randomly track released AI models to detect recurring or hidden problematic behavior. They require structured skepticism and the ability to probe for concealment. POAI's intelligence layer.</p>
+          </div>
+        </div>
+        <div class="prof-card reveal">
+          <div class="prof-num">10</div>
+          <div class="prof-body">
+            <h3>AI Analysts</h3>
+            <span class="prof-layer">Layer 3</span>
+            <p>Investigate unknown unusual behaviors and determine whether they constitute genuine threats. They sit at the boundary between automation and human judgment, building institutional knowledge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="qb-inner">
+        <div class="qb-mark">"</div>
+        <blockquote>POAI does not just create a framework — it creates an entirely new category of human expertise around AI safety.</blockquote>
+        <button class="btn-primary inv" onclick="showPage('technology')"><span>Explore the Technology</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
+    <footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><img src="POAI_LOGO.png" alt="POAI" class="footer-logo" onclick="showPage('home')"/><p>Principles of Artificial Intelligence</p></div><nav class="footer-nav"><a onclick="showPage('home')">Home</a><a onclick="showPage('framework')">Framework</a><a onclick="showPage('pipeline')">Pipeline</a><a onclick="showPage('professions')">Professions</a><a onclick="showPage('technology')">Technology</a><a onclick="showPage('roadmap')">Roadmap</a></nav></div><div class="footer-bottom"><span>© 2025 POAI — Version 1.0</span><span>Founded in Kolkata, India</span></div></div></footer>
+  </div>
+
+  <!-- ===================== TECHNOLOGY ===================== -->
+  <div class="page" id="page-technology">
+    <section class="page-hero">
+      <div class="ph-bg-text">Technology</div>
+      <div class="ph-content">
+        <span class="eyebrow">Architecture</span>
+        <h1>Technical<br/><em>Architecture</em></h1>
+        <p>Four core systems, unified by POAI's own proprietary LLM — independent of any third-party AI provider.</p>
+      </div>
+    </section>
+
+    <section class="section independence-section">
+      <div class="indep-visual reveal">
+        <div class="indep-graphic">
+          <div class="ig-center">POAI<br/><small>Own LLM</small></div>
+          <div class="ig-orbit">
+            <div class="ig-item" style="--r:0deg">Monitor</div>
+            <div class="ig-item" style="--r:90deg">Database</div>
+            <div class="ig-item" style="--r:180deg">Dashboard</div>
+            <div class="ig-item" style="--r:270deg">Comms</div>
+          </div>
+          <div class="ig-cross-1"></div>
+          <div class="ig-cross-2"></div>
+        </div>
+      </div>
+      <div class="indep-text reveal">
+        <span class="eyebrow">Independence First</span>
+        <h2>POAI builds its <em>own LLM.</em></h2>
+        <p class="lead-p">POAI does not rely on Claude, GPT-4, or any third-party AI model. To ensure independence, integrity, and freedom from external dependencies, POAI is developing its own proprietary large language model.</p>
+        <p>An AI safety platform that depends on the very companies it may need to oversee is not truly independent. POAI's own LLM ensures no conflict of interest can compromise our oversight function.</p>
+      </div>
+    </section>
+
+    <section class="section tech-systems-section">
+      <div class="section-header centered">
+        <span class="eyebrow">Four Core Systems</span>
+        <h2>How POAI <em>works.</em></h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card reveal">
+          <div class="tc-number">01</div>
+          <div class="tc-icon">
+            <svg viewBox="0 0 60 60" fill="none" stroke="currentColor"><circle cx="30" cy="30" r="22" stroke-width="0.8" stroke-dasharray="4 3"/><circle cx="30" cy="30" r="12" stroke-width="0.8"/><circle cx="30" cy="30" r="4" fill="currentColor" opacity="0.3"/></svg>
+          </div>
+          <h3>The Monitor</h3>
+          <p>A separate AI model trained to evaluate other AI outputs. Compares every output against a learned baseline, flagging unusual behavior automatically with a threat score.</p>
+          <div class="tc-specs">
+            <div class="tc-spec"><strong>Core:</strong> POAI Proprietary LLM</div>
+            <div class="tc-spec"><strong>Output:</strong> Threat score + classification</div>
+          </div>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tc-number">02</div>
+          <div class="tc-icon">
+            <svg viewBox="0 0 60 60" fill="none" stroke="currentColor"><rect x="10" y="15" width="40" height="30" rx="2" stroke-width="0.8"/><line x1="10" y1="25" x2="50" y2="25" stroke-width="0.8"/><line x1="22" y1="25" x2="22" y2="45" stroke-width="0.8"/></svg>
+          </div>
+          <h3>Threat Database</h3>
+          <p>A growing library of documented dangerous AI behaviors — jailbreaks, manipulation patterns, hallucination types, prompt injection attempts. Updated continuously.</p>
+          <div class="tc-specs">
+            <div class="tc-spec"><strong>Sources:</strong> Research + real-world data</div>
+            <div class="tc-spec"><strong>Updates:</strong> Continuous</div>
+          </div>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tc-number">03</div>
+          <div class="tc-icon">
+            <svg viewBox="0 0 60 60" fill="none" stroke="currentColor"><rect x="8" y="8" width="44" height="34" rx="2" stroke-width="0.8"/><line x1="8" y1="18" x2="52" y2="18" stroke-width="0.8"/><rect x="14" y="24" width="12" height="10" rx="1" stroke-width="0.6"/><rect x="32" y="24" width="12" height="4" rx="1" stroke-width="0.6"/><rect x="32" y="32" width="8" height="2" rx="1" stroke-width="0.6"/><line x1="20" y1="42" x2="40" y2="42" stroke-width="0.8"/><line x1="30" y1="42" x2="30" y2="48" stroke-width="0.8"/><rect x="22" y="48" width="16" height="3" rx="1" stroke-width="0.6"/></svg>
+          </div>
+          <h3>The Dashboard</h3>
+          <p>Real-time visibility into AI systems. Shows behavior logs, active alerts, threat history, compliance status, and investigation reports with role-based access control.</p>
+          <div class="tc-specs">
+            <div class="tc-spec"><strong>Frontend:</strong> React</div>
+            <div class="tc-spec"><strong>Backend:</strong> Python (FastAPI)</div>
+            <div class="tc-spec"><strong>DB:</strong> PostgreSQL</div>
+          </div>
+        </div>
+        <div class="tech-card reveal">
+          <div class="tc-number">04</div>
+          <div class="tc-icon">
+            <svg viewBox="0 0 60 60" fill="none" stroke="currentColor"><path d="M15 30 L30 15 L45 30 L30 45 Z" stroke-width="0.8"/><path d="M22 30 L30 22 L38 30 L30 38 Z" stroke-width="0.8"/><circle cx="30" cy="30" r="3" fill="currentColor" opacity="0.3"/></svg>
+          </div>
+          <h3>Communication Layer</h3>
+          <p>Automated notification and consent system. When POAI detects a serious threat, it sends a formal report and requests authorization before any action. Every step cryptographically signed.</p>
+          <div class="tc-specs">
+            <div class="tc-spec"><strong>Consent:</strong> Digital authorization required</div>
+            <div class="tc-spec"><strong>Audit:</strong> Tamper-evident logs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mvp-section">
+      <div class="section-header">
+        <span class="eyebrow">MVP Focus</span>
+        <h2>90 days to prove <em>the concept.</em></h2>
+      </div>
+      <div class="mvp-timeline">
+        <div class="mvp-phase reveal">
+          <div class="mvp-n">30</div>
+          <div class="mvp-label">Days</div>
+          <div class="mvp-content">
+            <strong>Core Build</strong>
+            <p>Build the supervisor AI using POAI's own model. Create the threat database seed. Build the React dashboard with live behavior logs and alert system.</p>
+          </div>
+        </div>
+        <div class="mvp-connector">→</div>
+        <div class="mvp-phase reveal">
+          <div class="mvp-n">60</div>
+          <div class="mvp-label">Days</div>
+          <div class="mvp-content">
+            <strong>Polish & Validate</strong>
+            <p>Add user accounts, build the notification/consent email system, create the POAI governance chatbot, conduct 5–10 user interviews with target customers.</p>
+          </div>
+        </div>
+        <div class="mvp-connector">→</div>
+        <div class="mvp-phase reveal">
+          <div class="mvp-n">90</div>
+          <div class="mvp-label">Days</div>
+          <div class="mvp-content">
+            <strong>Launch</strong>
+            <p>Launch on Product Hunt and AI safety communities. Reach out to 50 AI-forward companies. Onboard first 3–5 paying beta customers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="qb-inner">
+        <div class="qb-mark">"</div>
+        <blockquote>Built independently. Designed for accountability. Owned by no one the framework oversees.</blockquote>
+        <button class="btn-primary inv" onclick="showPage('roadmap')"><span>View the Roadmap</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
+    <footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><img src="POAI_LOGO.png" alt="POAI" class="footer-logo" onclick="showPage('home')"/><p>Principles of Artificial Intelligence</p></div><nav class="footer-nav"><a onclick="showPage('home')">Home</a><a onclick="showPage('framework')">Framework</a><a onclick="showPage('pipeline')">Pipeline</a><a onclick="showPage('professions')">Professions</a><a onclick="showPage('technology')">Technology</a><a onclick="showPage('roadmap')">Roadmap</a></nav></div><div class="footer-bottom"><span>© 2025 POAI — Version 1.0</span><span>Founded in Kolkata, India</span></div></div></footer>
+  </div>
+
+  <!-- ===================== ROADMAP ===================== -->
+  <div class="page" id="page-roadmap">
+    <section class="page-hero">
+      <div class="ph-bg-text">Roadmap</div>
+      <div class="ph-content">
+        <span class="eyebrow">The Path Forward</span>
+        <h1>Founder's<br/><em>Roadmap</em></h1>
+        <p>From a conceptual foundation in Kolkata to a globally recognized institution in AI safety.</p>
+      </div>
+    </section>
+
+    <section class="section founder-section">
+      <div class="section-header">
+        <span class="eyebrow">Founder's Personal Journey</span>
+        <h2>Building the <em>knowledge base.</em></h2>
+      </div>
+      <div class="founder-timeline">
+        <div class="ft-item reveal active-year">
+          <div class="ft-year">2025</div>
+          <div class="ft-dot active"></div>
+          <div class="ft-content">
+            <strong>ISC Completion. Begin Python & ML Fundamentals.</strong>
+            <p>Completing secondary education. Beginning the technical foundation — Python programming, machine learning concepts, data structures. Every expert starts somewhere.</p>
+            <span class="ft-badge current">Current Phase</span>
+          </div>
+        </div>
+        <div class="ft-item reveal">
+          <div class="ft-year">2026</div>
+          <div class="ft-dot"></div>
+          <div class="ft-content">
+            <strong>Anomaly Detection. Version 1 Prototype Begins.</strong>
+            <p>Deep study of anomaly detection — the technical core of the Monitor layer. Begin building Version 1 prototype: a working supervisor AI that can flag unusual behavior in controlled tests.</p>
+          </div>
+        </div>
+        <div class="ft-item reveal">
+          <div class="ft-year">2027</div>
+          <div class="ft-dot"></div>
+          <div class="ft-content">
+            <strong>Publish Framework Documents. Build Early Community.</strong>
+            <p>Formal publication of POAI framework documents. Begin outreach to the AI safety research community. Start building the network of collaborators and potential founding team members.</p>
+          </div>
+        </div>
+        <div class="ft-item reveal">
+          <div class="ft-year">2028</div>
+          <div class="ft-dot"></div>
+          <div class="ft-content">
+            <strong>Version 1 Demo. Attract Researchers & Collaborators.</strong>
+            <p>First public demonstration of a working POAI system. Active recruitment of researchers, engineers, and governance experts. Begin conversations with early customers and investors.</p>
+          </div>
+        </div>
+        <div class="ft-item reveal">
+          <div class="ft-year">2030+</div>
+          <div class="ft-dot goal"></div>
+          <div class="ft-content">
+            <strong>POAI as a Recognized Global Institution.</strong>
+            <p>Recognized in Gartner and Forrester reports. Partnerships with AI companies and government regulators. POAI Certification as an industry trust standard. The infrastructure layer for safe AI deployment, globally.</p>
+            <span class="ft-badge goal">The Goal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section phases-section">
+      <div class="section-header centered">
+        <span class="eyebrow">Company Roadmap</span>
+        <h2>Three years to <em>dominance.</em></h2>
+      </div>
+      <div class="phases-grid">
+        <div class="phase-card reveal">
+          <div class="phase-top">
+            <div class="phase-period">Months 1–12</div>
+            <h3>Phase 1<br/>Foundation</h3>
+          </div>
+          <div class="phase-divider"></div>
+          <div class="phase-section">
+            <p class="phase-label">Build</p>
+            <ul><li>POAI Monitor — supervisor AI</li><li>POAI Dashboard — behavior logs & alerts</li><li>POAI Chatbot — on POAI's own LLM</li><li>Basic sandboxing logic</li></ul>
+          </div>
+          <div class="phase-section">
+            <p class="phase-label">Achieve</p>
+            <ul><li>3–10 paying beta customers</li><li>Core team hired</li><li>Seed funding: $500K–$2M</li></ul>
+          </div>
+        </div>
+        <div class="phase-card reveal featured">
+          <div class="phase-featured-tag">Growth Phase</div>
+          <div class="phase-top">
+            <div class="phase-period">Months 13–24</div>
+            <h3>Phase 2<br/>Growth</h3>
+          </div>
+          <div class="phase-divider"></div>
+          <div class="phase-section">
+            <p class="phase-label">Build</p>
+            <ul><li>Full 12-layer pipeline automation</li><li>Rehabilitation module</li><li>API integrations with AI providers</li><li>EU AI Act compliance reporting</li><li>Multi-tenant enterprise dashboard</li></ul>
+          </div>
+          <div class="phase-section">
+            <p class="phase-label">Achieve</p>
+            <ul><li>50–200 customers</li><li>Series A: $5M–$15M</li><li>Team: 15–25 people</li></ul>
+          </div>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-top">
+            <div class="phase-period">Months 25–36</div>
+            <h3>Phase 3<br/>Dominance</h3>
+          </div>
+          <div class="phase-divider"></div>
+          <div class="phase-section">
+            <p class="phase-label">Build</p>
+            <ul><li>POAI Certification trust badge</li><li>Layer 0 auditing as a service</li><li>Government contracts</li><li>Open API standard</li></ul>
+          </div>
+          <div class="phase-section">
+            <p class="phase-label">Achieve</p>
+            <ul><li>500+ global customers</li><li>$5M–$20M ARR</li><li>Gartner & Forrester recognition</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section next-steps-section">
+      <div class="section-header centered">
+        <span class="eyebrow">Immediate Action</span>
+        <h2>What happens <em>right now.</em></h2>
+      </div>
+      <div class="next-grid">
+        <div class="next-col reveal">
+          <div class="nc-header">This Week</div>
+          <ul class="nc-list"><li>Share framework with co-founders and align on vision</li><li>Identify which co-founder will be the CTO</li><li>Register company name and domain (poai.io)</li><li>Set up GitHub repo and project management tools</li></ul>
+        </div>
+        <div class="next-col reveal">
+          <div class="nc-header">This Month</div>
+          <ul class="nc-list"><li>Begin building the MVP — Day 1 of the 90-day sprint</li><li>Reach out to 20 potential early customers</li><li>Apply to Y Combinator, Antler, or AI accelerators</li><li>Start documenting every decision and lesson</li></ul>
+        </div>
+        <div class="next-col reveal">
+          <div class="nc-header">This Quarter</div>
+          <ul class="nc-list"><li>Have a working prototype to demo</li><li>Get first letter of intent or paying beta customer</li><li>Pitch to 10 seed investors</li><li>Define official company mission and brand identity</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="fca-inner">
+        <img src="POAI_LOGO.png" alt="POAI" class="fca-logo"/>
+        <blockquote>"AI without control is humanity's biggest risk.<br/>POAI exists to make sure that never happens."</blockquote>
+        <cite>— POAI Founder, Kolkata, India</cite>
+        <button class="btn-primary" onclick="showPage('framework')"><span>Begin with the Framework</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
+    <footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><img src="POAI_LOGO.png" alt="POAI" class="footer-logo" onclick="showPage('home')"/><p>Principles of Artificial Intelligence</p></div><nav class="footer-nav"><a onclick="showPage('home')">Home</a><a onclick="showPage('framework')">Framework</a><a onclick="showPage('pipeline')">Pipeline</a><a onclick="showPage('professions')">Professions</a><a onclick="showPage('technology')">Technology</a><a onclick="showPage('roadmap')">Roadmap</a></nav></div><div class="footer-bottom"><span>© 2025 POAI — Version 1.0</span><span>Founded in Kolkata, India</span></div></div></footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
